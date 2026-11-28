@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=FarsiTech Reader
+Comment=Offline Persian-English technical document reader
+Exec=farsitech-reader
+Icon=farsitech-reader
+Categories=Office;Education;Utility;
+Terminal=false

@@ -1,0 +1,37 @@
+name: Build Linux AppImage
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'app/**'
+      - 'reader_assets/**'
+      - 'appimage/**'
+      - 'build-appimage.sh'
+      - 'requirements.txt'
+      - '.github/workflows/build-appimage.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  appimage:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-venv python3-pip curl file libfuse2
+
+      - name: Build AppImage
+        run: ./build-appimage.sh
+
+      - name: Upload AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: FarsiTech-Reader-AppImage-x86_64
+          path: FarsiTechReader-x86_64.AppImage
+          if-no-files-found: error
